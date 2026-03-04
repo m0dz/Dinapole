@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiNapole | Vegan Pizza</title>
+
+    <!-- Bootstrap CSS (sin espacios al final) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome (sin espacios al final) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Favicon completo para todos los dispositivos -->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+    <link rel="shortcut icon" href="assets/favicon/favicon.ico">
+
+    <!-- Google Fonts: Eliminé Verdana y corregí espacios -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS Local: Ruta relativa (sin la barra inicial) -->
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-pizza">🍕</div>
+            <div class="loader-text">DI NAPOLE</div>
+        </div>
+    </div>
+
+    <!-- Animated Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <div>
+                    <div class="navbar-brand-name">DiNapole</div>
+                    <div class="navbar-brand-subtitle">Un Slogan hermoso</div>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#menu">Menú</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reservas">Reservas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Sabor <span>100%</span> Natural</h1>
+            <p>Descubre la auténtica pizza italiana reinventada con ingredientes 100% vegetales, preparados con pasión y
+                conciencia.</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <button class="btn btn-custom" onclick="scrollToSection('menu')">
+                    <i class="fas fa-pizza-slice me-2"></i>Ver Menú
+                </button>
+                <button class="btn btn-outline-custom" onclick="showSpecialOffer()">
+                    <i class="fas fa-gift me-2"></i>Oferta del Día
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title" id="menuTitle">Nuestras Especialidades</h2>
+            <div class="row g-4">
+                <!-- Card 1 -->
+                <div class="col-md-4">
+                    <div class="card menu-card" data-animate="fade-in-up">
+                        <div class="menu-card-img-wrapper">
+                            <span class="card-badge">⭐ Más Vendida</span>
+                            <img src="assets/imagen/pizza-margarita.jfif" class="menu-card-img-top"
+                                alt="Pizza Vegana Clásica">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">La Clásica Verde</h3>
+                            <p class="card-text">Salsa de tomate orgánico, queso de anacardos cremoso, albahaca fresca
+                                recién cortada y aceitunas negras premium.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">$14.990</span>
+                                <button class="btn btn-order" onclick="addToOrder('La Clásica Verde')">
+                                    <i class="fas fa-shopping-cart me-2"></i>Ordenar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="col-md-4">
+                    <div class="card menu-card" data-animate="fade-in-up" style="transition-delay: 0.2s;">
+                        <div class="menu-card-img-wrapper">
+                            <span class="card-badge" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">🔥
+                                Picante</span>
+                            <img src="assets/imagen/pizza-3.jfif" class="menu-card-img-top" alt="Pizza Vegana Picante">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Fuego Vegano</h3>
+                            <p class="card-text">Base de pesto artesanal, mozzarella vegetal, jalapeños frescos, cebolla
+                                morada y champiñones portobello.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">$16.990</span>
+                                <button class="btn btn-order" onclick="addToOrder('Fuego Vegano')">
+                                    <i class="fas fa-shopping-cart me-2"></i>Ordenar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="col-md-4">
+                    <div class="card menu-card" data-animate="fade-in-up" style="transition-delay: 0.4s;">
+                        <div class="menu-card-img-wrapper">
+                            <span class="card-badge"
+                                style="background: linear-gradient(135deg, #6C5CE7, #A29BFE);">👨‍🍳 Gourmet</span>
+                            <img src="assets/imagen/pizza_2.jfif" class="menu-card-img-top" alt="Pizza Vegana Gourmet">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Trufa & Setas</h3>
+                            <p class="card-text">Aceite de trufa blanca importada, mezcla de setas silvestres, rúcula
+                                fresca y reducción de balsámico añejo.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">$18.990</span>
+                                <button class="btn btn-order" onclick="addToOrder('Trufa & Setas')">
+                                    <i class="fas fa-shopping-cart me-2"></i>Ordenar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservas" class="reservation-section">
+        <div class="container">
+            <h2 class="section-title" id="reservationTitle">Reserva tu Mesa</h2>
+            <div class="reservation-form" id="reservationForm">
+                <form id="bookingForm" onsubmit="handleReservation(event)">
+                    <div class="mb-4">
+                        <label for="name" class="form-label">
+                            <i class="fas fa-user me-2"></i>Nombre Completo
+                        </label>
+                        <input type="text" class="form-control" id="name" required placeholder="Ej. Juan Pérez">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="date" class="form-label">
+                                <i class="fas fa-calendar me-2"></i>Fecha
+                            </label>
+                            <input type="date" class="form-control" id="date" required>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="time" class="form-label">
+                                <i class="fas fa-clock me-2"></i>Hora
+                            </label>
+                            <input type="time" class="form-control" id="time" required>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="guests" class="form-label">
+                            <i class="fas fa-users me-2"></i>Número de Personas
+                        </label>
+                        <select class="form-select" id="guests">
+                            <option value="1">1 Persona</option>
+                            <option value="2" selected>2 Personas</option>
+                            <option value="3">3 Personas</option>
+                            <option value="4">4 Personas</option>
+                            <option value="5+">Más de 5</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label for="notes" class="form-label">
+                            <i class="fas fa-comment-alt me-2"></i>Notas Especiales
+                        </label>
+                        <textarea class="form-control" id="notes" rows="3"
+                            placeholder="Alergias, ocasión especial, preferencias..."></textarea>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-custom">
+                            <i class="fas fa-check-circle me-2"></i>Confirmar Reserva
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-logo">
+                DiNapole
+            </div>
+            <div class="footer-subtitle">Vegan Pizza</div>
+            <p class="footer-tagline">Comida consciente, sabor inolvidable.</p>
+            <div class="social-icons">
+                <a href="#" onclick="showSocialAlert('Instagram')"><i class="fab fa-instagram"></i></a>
+                <a href="#" onclick="showSocialAlert('Facebook')"><i class="fab fa-facebook"></i></a>
+                <a href="#" onclick="showSocialAlert('Twitter')"><i class="fab fa-twitter"></i></a>
+                <a href="#" onclick="showSocialAlert('TikTok')"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#menu">Menú</a>
+                <a href="#reservas">Reservas</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+            <p class="copyright">&copy; 2026 DiNapole. Todos los derechos reservados. | Hecho con 💚 y 🍕</p>
+            <p id="status-msg" class="text-success mt-3 small" style="opacity: 0; transition: opacity 0.5s;">
+                <i class="fas fa-check-circle me-2"></i>Sistema en línea
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal for Special Offer -->
+    <div class="modal fade" id="offerModal" tabindex="-1" aria-labelledby="offerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="offerModalLabel">
+                        <i class="fas fa-gift me-2" style="color: var(--accent-orange);"></i>
+                        ¡Oferta Especial!
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+                    <h4 class="mb-3" style="color: var(--dark-green);">2x1 en Pizzas Medianas</h4>
+                    <p class="text-muted mb-3">Todos los martes en todas nuestras sucursales</p>
+                    <div
+                        style="background: var(--light-green); padding: 1.5rem; border-radius: 15px; margin: 1.5rem 0;">
+                        <p style="margin: 0; font-weight: 600; color: var(--dark-green);">
+                            <i class="fas fa-clock me-2"></i>Válido hasta las 10:00 PM
+                        </p>
+                    </div>
+                    <button class="btn btn-custom" data-bs-dismiss="modal" onclick="scrollToSection('reservas')">
+                        <i class="fas fa-calendar-check me-2"></i>Reservar Ahora
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="/script2.js"></script>
+</body>
+
+</html>
